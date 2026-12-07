@@ -1,14 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Missing 43%</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23A34710'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='bold'%3E43%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/IBMPlexSerif-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
   --ground:#ECECE8; --surface:#F8F8F6; --surface-2:#E4E4DF; --rule:#D2D2CC;
-  --ink:#17191A; --ink-2:#4B5153; --ink-3:#757B7D;
-  --copper:#C0561B; --copper-fill:rgba(192,86,27,.13); --copper-edge:rgba(192,86,27,.32);
+  --ink:#17191A; --ink-2:#3F4547; --ink-3:#5A6062;
+  --copper:#C0561B; --copper-ink:#9A4210; --copper-fill:rgba(192,86,27,.13); --copper-edge:rgba(192,86,27,.32);
   --slate:#6B7478; --slate-fill:rgba(107,116,120,.15);
   --verdigris:#008A72; --indigo:#5B4BC4; --ochre:#A07908;
   --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
@@ -18,16 +21,16 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --ground:#131516; --surface:#1B1E1F; --surface-2:#262A2B; --rule:#31383A;
-    --ink:#E9E7E3; --ink-2:#ADB3B5; --ink-3:#818789;
-    --copper:#D9713A; --copper-fill:rgba(217,113,58,.18); --copper-edge:rgba(217,113,58,.42);
+    --ink:#E9E7E3; --ink-2:#ADB3B5; --ink-3:#9AA0A2;
+    --copper:#D9713A; --copper-ink:#E8895A; --copper-fill:rgba(217,113,58,.18); --copper-edge:rgba(217,113,58,.42);
     --slate:#8E979B; --slate-fill:rgba(142,151,155,.18);
     --verdigris:#12A183; --indigo:#7B72DC; --ochre:#AE8819;
   }
 }
 :root[data-theme="dark"]{
   --ground:#131516; --surface:#1B1E1F; --surface-2:#262A2B; --rule:#31383A;
-  --ink:#E9E7E3; --ink-2:#ADB3B5; --ink-3:#818789;
-  --copper:#D9713A; --copper-fill:rgba(217,113,58,.18); --copper-edge:rgba(217,113,58,.42);
+  --ink:#E9E7E3; --ink-2:#ADB3B5; --ink-3:#9AA0A2;
+  --copper:#D9713A; --copper-ink:#E8895A; --copper-fill:rgba(217,113,58,.18); --copper-edge:rgba(217,113,58,.42);
   --slate:#8E979B; --slate-fill:rgba(142,151,155,.18);
   --verdigris:#12A183; --indigo:#7B72DC; --ochre:#AE8819;
 }
@@ -40,21 +43,24 @@ body{
 }
 .wrap{max-width:1140px; margin:0 auto; padding-inline:24px; padding-block:0}
 h1,h2,h3{text-wrap:balance; margin:0}
-a{color:var(--copper)}
+a{color:var(--copper-ink)}
 img{max-width:100%; display:block}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--copper); outline-offset:3px; border-radius:2px}
 
-.eyebrow{
-  font-family:var(--mono); font-size:11px; letter-spacing:.14em;
+.topbar{
+  display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;
+  padding-block:10px; border-bottom:1px solid var(--rule);
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.1em;
   text-transform:uppercase; color:var(--ink-3);
 }
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 
 /* ---------- masthead ---------- */
-.masthead{padding-block:56px 40px; border-bottom:1px solid var(--rule)}
+.masthead{padding-block:44px 40px; border-bottom:1px solid var(--rule)}
 .masthead h1{
   font-family:var(--serif); font-weight:600; letter-spacing:-.02em;
-  font-size:clamp(42px,7.5vw,78px); line-height:1.02; margin-block:18px 0;
+  font-size:clamp(42px,7.5vw,78px); line-height:1.02; margin:0;
 }
 .masthead h1 em{font-style:italic; color:var(--copper); font-weight:400}
 .standfirst{
@@ -81,7 +87,7 @@ img{max-width:100%; display:block}
 section{padding-block:52px; border-bottom:1px solid var(--rule)}
 section h2{
   font-family:var(--serif); font-weight:600; font-size:clamp(25px,3.4vw,33px);
-  letter-spacing:-.015em; margin-top:14px;
+  letter-spacing:-.015em; margin-top:0;
 }
 .lede{color:var(--ink-2); max-width:66ch; margin-top:14px}
 
@@ -91,7 +97,7 @@ section h2{
 table{border-collapse:collapse; width:100%; min-width:620px}
 thead th{
   position:sticky; top:0; background:var(--surface-2); z-index:1;
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.11em;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.11em;
   text-transform:uppercase; color:var(--ink-3); font-weight:500;
   text-align:left; padding:11px 14px; border-bottom:1px solid var(--rule);
 }
@@ -100,11 +106,11 @@ tbody tr:last-child td{border-bottom:0}
 .fname{font-weight:500}
 .ftr{font-size:12px; color:var(--ink-3); font-family:var(--mono)}
 .state{
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.08em;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.08em;
   padding:3px 7px; white-space:nowrap;
   border:1px solid transparent;
 }
-.state.drop{color:var(--copper); background:var(--copper-fill); border-color:var(--copper-edge)}
+.state.drop{color:var(--copper-ink); background:var(--copper-fill); border-color:var(--copper-edge)}
 .state.keep{color:var(--ink-2); background:var(--slate-fill)}
 .bar{height:9px; background:var(--slate-fill); min-width:120px; position:relative}
 .bar i{display:block; height:100%; background:var(--slate)}
@@ -114,7 +120,7 @@ tr.dropped .bar i{background:var(--copper)}
 
 .callout{
   margin-top:24px; padding:18px 20px; background:var(--surface);
-  border-left:3px solid var(--copper); font-size:14.5px; color:var(--ink-2);
+  border:1px solid var(--rule); font-size:14.5px; color:var(--ink-2);
   max-width:74ch;
 }
 .callout b{color:var(--ink)}
@@ -129,12 +135,13 @@ tr.dropped .bar i{background:var(--copper)}
 .chips{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:14px}
 .chip{
   font-family:var(--mono); font-size:11.5px; letter-spacing:.03em;
-  padding:5px 11px; border:1px solid var(--rule); background:var(--surface);
+  padding:5px 12px; min-height:40px; border:1px solid var(--rule); background:var(--surface);
   color:var(--ink-2); cursor:pointer; line-height:1.4;
 }
 .chip:hover{border-color:var(--ink-3); color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--ink); color:var(--ground); border-color:var(--ink)}
-.chip .c{opacity:.6; margin-left:5px}
+.chip .c{color:var(--ink-3); margin-left:5px}
+.chip[aria-pressed="true"] .c{color:inherit; opacity:.85}
 
 .grid{
   display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr));
@@ -147,9 +154,10 @@ tr.dropped .bar i{background:var(--copper)}
 }
 .cell img{width:100%; height:100%; object-fit:cover}
 .cell:hover{border-color:var(--ink-3)}
+.cell:focus-visible{outline-offset:-3px}
 .cell[aria-pressed="true"]{border-color:var(--copper); box-shadow:0 0 0 2px var(--copper-fill)}
 .noimg{display:flex; align-items:center; justify-content:center; height:100%;
-       font-family:var(--mono); font-size:9px; color:var(--ink-3); padding:4px; text-align:center}
+       font-family:var(--mono); font-size:11px; color:var(--ink-3); padding:4px; text-align:center}
 
 /* ---------- detail ---------- */
 .detail{background:var(--surface); border:1px solid var(--rule)}
@@ -158,37 +166,37 @@ tr.dropped .bar i{background:var(--copper)}
 .dhead h3{font-family:var(--serif); font-size:24px; font-weight:600; line-height:1.15}
 .dgloss{color:var(--ink-2); font-size:14px; margin-top:3px}
 .dmeta{font-family:var(--mono); font-size:11.5px; color:var(--ink-3); margin-top:9px}
-.dmeta a{color:var(--ink-3); text-decoration-color:var(--rule)}
-.dmeta a:hover{color:var(--copper)}
+.dmeta a{color:var(--ink-3); text-decoration-color:var(--rule); display:inline-block; padding-block:8px}
+.dmeta a:hover{color:var(--copper-ink)}
 
 .panes{display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--rule)}
 @media (max-width:620px){.panes{grid-template-columns:1fr}}
 .pane{background:var(--surface); padding:16px 18px 20px; min-width:0}
 .pane h4{
-  font-family:var(--mono); font-size:10.5px; letter-spacing:.11em;
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.11em;
   text-transform:uppercase; font-weight:500; margin:0 0 3px;
 }
 .pane.now h4{color:var(--ink-3)}
-.pane.after h4{color:var(--copper)}
+.pane.after h4{color:var(--copper-ink)}
 .pcount{font-family:var(--serif); font-size:27px; font-weight:600;
         font-variant-numeric:tabular-nums; line-height:1.1}
 .pane.after .pcount{color:var(--copper)}
 .pcount small{font-family:var(--sans); font-size:12px; font-weight:400; color:var(--ink-3); margin-left:5px}
 .rows{margin-top:14px; display:flex; flex-direction:column; gap:11px}
 .row{font-size:13.5px; line-height:1.45}
-.rlabel{font-family:var(--mono); font-size:10.5px; letter-spacing:.04em;
+.rlabel{font-family:var(--mono); font-size:11.5px; letter-spacing:.04em;
         color:var(--ink-3)}
 .rval{color:var(--ink); margin-top:2px; overflow-wrap:anywhere}
 .pane.now .rval{color:var(--ink-2)}
 .ren{color:var(--ink-3)}
-.rcrm{font-family:var(--mono); font-size:10.5px; color:var(--copper); margin-top:3px;
+.rcrm{font-family:var(--mono); font-size:11.5px; color:var(--copper-ink); margin-top:3px;
       overflow-wrap:anywhere}
 .empty{color:var(--ink-3); font-size:13px; font-style:italic}
 
 .dfoot{padding:14px 18px 18px; border-top:1px solid var(--rule)}
 .tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px}
-.tag{font-family:var(--mono); font-size:10.5px; letter-spacing:.05em; padding:3px 8px;
-     border:1px solid var(--copper-edge); color:var(--copper); background:var(--copper-fill)}
+.tag{font-family:var(--mono); font-size:11.5px; letter-spacing:.05em; padding:3px 8px;
+     border:1px solid var(--copper-edge); color:var(--copper-ink); background:var(--copper-fill)}
 details summary{
   font-family:var(--mono); font-size:11.5px; color:var(--ink-2); cursor:pointer;
   list-style:none; padding:7px 0;
@@ -198,7 +206,7 @@ details summary::before{content:"▸ "; color:var(--ink-3)}
 details[open] summary::before{content:"▾ "}
 pre{
   margin:8px 0 0; padding:14px; background:var(--ground); border:1px solid var(--rule);
-  font-family:var(--mono); font-size:11px; line-height:1.5; color:var(--ink-2);
+  font-family:var(--mono); font-size:12px; line-height:1.5; color:var(--ink-2);
   overflow-x:auto; max-height:320px;
 }
 
@@ -207,14 +215,14 @@ pre{
 .breakdown b{color:var(--ink)}
 
 /* ---------- language toggle ---------- */
-.langbar{display:flex; justify-content:flex-end; gap:0; padding-top:18px}
+.langbar{display:flex; gap:0}
 .langbar button{
-  font-family:var(--mono); font-size:11px; letter-spacing:.1em; cursor:pointer;
-  padding:5px 11px; background:transparent; color:var(--ink-3);
+  font-family:var(--mono); font-size:12px; letter-spacing:.1em; cursor:pointer;
+  padding:5px 11px; min-height:40px; min-width:44px; background:transparent; color:var(--ink-3);
   border:1px solid var(--rule);
 }
 .langbar button + button{border-left:0}
-.langbar button[aria-pressed="true"]{color:var(--copper); background:var(--copper-fill); border-color:var(--copper-edge)}
+.langbar button[aria-pressed="true"]{color:var(--copper-ink); background:var(--copper-fill); border-color:var(--copper-edge)}
 
 /* ---------- practices ---------- */
 .pracs{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); margin-top:28px}
@@ -238,12 +246,12 @@ pre{
 .slotbox{
   width:120px; height:120px; border:1px dashed var(--copper-edge);
   display:flex; align-items:center; justify-content:center; text-align:center;
-  font-family:var(--mono); font-size:10px; color:var(--copper); padding:10px;
+  font-family:var(--mono); font-size:11.5px; color:var(--copper-ink); padding:10px;
   background:var(--copper-fill);
 }
 .slot h3{font-family:var(--serif); font-size:20px; font-weight:600}
 .slot dl{margin:14px 0 0; display:grid; grid-template-columns:auto 1fr; gap:6px 16px; font-size:13px}
-.slot dt{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em;
+.slot dt{font-family:var(--mono); font-size:11.5px; letter-spacing:.06em;
          text-transform:uppercase; color:var(--ink-3); white-space:nowrap}
 .slot dd{margin:0; color:var(--ink-2)}
 
@@ -254,14 +262,18 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
             padding:1px 5px; border:1px solid var(--rule)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
-  <div class="langbar" role="group" aria-label="Language">
-    <button type="button" id="lang-en" aria-pressed="true" lang="en">EN</button>
-    <button type="button" id="lang-tr" aria-pressed="false" lang="tr">TR</button>
+  <div class="topbar">
+    <span data-i18n="eyebrow">HERIFORGE 2nd Open Call · Türkiye Hub · Challenge 1</span>
+    <div class="langbar" role="group" aria-label="Language">
+      <button type="button" id="lang-en" aria-pressed="true" aria-label="English" lang="en">EN</button>
+      <button type="button" id="lang-tr" aria-pressed="false" aria-label="Türkçe" lang="tr">TR</button>
+    </div>
   </div>
   <header class="masthead">
-    <div class="eyebrow" data-i18n="eyebrow">HERIFORGE 2nd Open Call · Türkiye Hub · Challenge 1</div>
     <h1 data-i18n="h1">The collection already knows. <em>The export forgets.</em></h1>
     <p class="standfirst" data-i18n="standfirst">
       VEKAM has published 200 objects from the Ankara Orchard House. For each object, its
@@ -273,6 +285,7 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
     </p>
   </header>
 
+  <main id="main">
   <div class="stats">
     <div class="stat loss">
       <div class="n" id="s-dropped">—</div>
@@ -298,14 +311,13 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
   </p>
 
   <section>
-    <div class="eyebrow" data-i18n="e1">1 · What is left out</div>
-    <h2 data-i18n="h2a">Which fields are left out of the export</h2>
+    <h2 data-i18n="h2a">1 · Which fields are left out of the export</h2>
     <p class="lede" data-i18n="l1">
       Each field in VEKAM's records either has a matching Dublin Core field or it does not.
       Fields without a match are left out, and the export does not say so. The table lists
       every field, the most often filled in first.
     </p>
-    <div class="tablewrap"><div class="tscroll"><table>
+    <div class="tablewrap"><div class="tscroll" id="tscroll" role="region" tabindex="0" aria-label="Table of all fields, scrollable"><table>
       <thead><tr>
         <th data-i18n="th1">Field</th><th data-i18n="th2">In the export</th><th data-i18n="th3">Share of objects</th>
         <th class="num" data-i18n="th4">Objects</th><th class="num" data-i18n="th5">Different values</th>
@@ -322,8 +334,7 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
   </section>
 
   <section>
-    <div class="eyebrow" data-i18n="e2">2 · One object, before and after</div>
-    <h2 data-i18n="h2b">What a record loses, and what it becomes</h2>
+    <h2 data-i18n="h2b">2 · What a record loses, and what it becomes</h2>
     <p class="lede" data-i18n="l2">
       Pick an object. The left side shows what the standard export keeps today. The right
       side shows what the pipeline brings back, and the CIDOC CRM class and property each
@@ -336,12 +347,12 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
         <div class="grid" id="grid" role="group" aria-label="Objects in the collection"></div>
       </div>
       <div class="detail" id="detail"></div>
+      <div class="sr" id="status" role="status" aria-live="polite"></div>
     </div>
   </section>
 
   <section>
-    <div class="eyebrow" data-i18n="e3">3 · What this makes possible</div>
-    <h2 data-i18n="h2c">Everyday practices appear in the data</h2>
+    <h2 data-i18n="h2c">3 · Everyday practices appear in the data</h2>
     <p class="lede" data-i18n="l3">
       The intended-use field is not in the export. Grouping the objects by it shows four
       everyday practices of the house. The grouping is a short list we wrote that maps 14
@@ -358,8 +369,7 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
   </section>
 
   <section>
-    <div class="eyebrow" data-i18n="e4">4 · What comes next</div>
-    <h2 data-i18n="h2d">Where the 3D work will connect</h2>
+    <h2 data-i18n="h2d">4 · Where the 3D work will connect</h2>
     <div class="slot">
       <div class="slotbox" data-i18n="slotbox">3D ASSET<br>SLOT</div>
       <div>
@@ -378,6 +388,8 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
       </div>
     </div>
   </section>
+
+  </main>
 
   <footer>
     <h2 data-i18n="fh">Where the data comes from</h2>
@@ -428,20 +440,16 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
     cap3: "alanın (toplam 35) Dublin Core karşılığı yok",
     cap4: "incelenen nesne: ABE koleksiyonunun tamamı",
     bd: "%43'ün içeriği: <b>%18</b> kültürel ayrıntı (kullanım, kullanıcılar, teknikler, dönem), <b>%16</b> diğer yararlı bilgi (bulunduğu yer, malzeme, yazı ve işaretler, durum) ve <b>%9</b> idari etiketler (envanter kaydı numarası, koleksiyon).",
-    e1: "1 · Dışarıda ne kalıyor",
-    h2a: "Dışa aktarımda hangi alanlar dışarıda kalıyor",
+    h2a: "1 · Dışa aktarımda hangi alanlar dışarıda kalıyor",
     l1: "VEKAM kayıtlarındaki her alanın ya bir Dublin Core karşılığı vardır ya da yoktur. Karşılığı olmayan alanlar dışarıda kalır ve dışa aktarım bunu belirtmez. Tabloda her alan, en sık doldurulan en üstte olacak şekilde listelenmiştir.",
     th1: "Alan", th2: "Dışa aktarımda", th3: "Nesnelerin payı", th4: "Nesne", th5: "Farklı değer",
     c1: "<b>En açık örnek.</b> <b>Tür</b> alanı dışa aktarılır, ama 200 nesnenin hepsinde “Obje” yazar; yani okuyucuya hiçbir şey söylemez. <b>Koleksiyon</b> alanı dışarıda kalır, oysa sekiz nesne türünü birbirinden ayırır: metal, tekstil, ahşap, seramik, cam, halı, organik ve porselen. Dışa aktarılan alan hiçbir ayrım yapmaz; ayrım yapan alan dışarıda kalır.",
-    e2: "2 · Bir nesne, önce ve sonra",
-    h2b: "Bir kayıt neyi kaybeder, neye dönüşür",
+    h2b: "2 · Bir kayıt neyi kaybeder, neye dönüşür",
     l2: "Bir nesne seçin. Sol taraf, standart dışa aktarımın bugün neyi koruduğunu gösterir. Sağ taraf ise ardışık düzenin geri getirdiklerini ve her değerin girdiği CIDOC CRM sınıfını ve özelliğini gösterir. (CIDOC CRM, nesneleri olaylara, kişilere, yerlere ve tarihlere bağlayan standart miras modelidir.) Türkçe, küratörlerin kendi ifadesidir ve yazıldığı gibi korunur.",
-    e3: "3 · Bu neyi mümkün kılar",
-    h2c: "Gündelik uygulamalar verinin içinde ortaya çıkıyor",
+    h2c: "3 · Gündelik uygulamalar verinin içinde ortaya çıkıyor",
     l3: "Kullanım amacı alanı dışa aktarımda yoktur. Nesneleri bu alana göre gruplamak, evin dört gündelik uygulamasını gösterir. Gruplama, kayıtlı 14 kullanımı dört uygulamaya eşleyen, bizim yazdığımız kısa bir listedir; küratörler onaylayacaktır. 200 nesnenin 49'unu kapsar. Çağrı, kişilere, yerlere, nesnelere ve tarihlere bağlanmış en az üç somut olmayan miras kategorisi ister. İşte dört tanesi.",
     c2: "Teknik listesinde aynı teknik iki farklı yazılmış: <b>“Seyrek örgü”</b> (5 nesne) ve <b>“Seyrak örgü”</b> (2 nesne). Terimleri Getty AAT sözlüğüyle eşleştirmek, ikisini tek bir web adresi olan tek bir kavrama dönüştürür; böylece grup eksiksiz olur.",
-    e4: "4 · Sırada ne var",
-    h2d: "3B çalışmasının bağlanacağı yer",
+    h2d: "4 · 3B çalışmasının bağlanacağı yer",
     slotbox: "3B VARLIK<br>YUVASI",
     h3slot: "Aynı kayıt, taranmış bir nesneye genişletilmiş",
     l4: "Kayıt malzemeyi, tekniği ve kullanımı zaten olay olarak tanımlar. Aynı nesnenin 3B taraması, kaydın yanında durmak yerine ona bağlanır ve kendi çekim notlarını (paradata) taşır; böylece model yalnızca görüntülenmekle kalmaz, yeniden kullanılabilir.",
@@ -485,6 +493,11 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
     "Cooking and serving":"Bağ evinin mutfağına ait pişirme kapları, tepsiler ve servis tabakları."
   };
 
+  var ARIA = {
+    tscroll:["Table of all fields, scrollable","Tüm alanların tablosu, kaydırılabilir"],
+    langbar:["Language","Dil"],
+    grid:["Objects in the collection","Koleksiyondaki nesneler"]
+  };
   function tr(s){ return (LANG === "tr" && TRD[s]) ? TRD[s] : s; }
   function fmt(n){ return n.toLocaleString(LANG === "tr" ? "tr-TR" : "en-US"); }
   function el(tag, cls, text){
@@ -504,6 +517,10 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
       if (t && t.indexOf("{img}") !== -1) t = t.replace("{img}", IMG_TR);
       n.innerHTML = t || n.dataset.en;
     });
+    var li = LANG === "tr" ? 1 : 0;
+    document.getElementById("tscroll").setAttribute("aria-label", ARIA.tscroll[li]);
+    document.querySelector(".langbar").setAttribute("aria-label", ARIA.langbar[li]);
+    document.getElementById("grid").setAttribute("aria-label", ARIA.grid[li]);
     document.getElementById("lang-en").setAttribute("aria-pressed", String(LANG === "en"));
     document.getElementById("lang-tr").setAttribute("aria-pressed", String(LANG === "tr"));
     document.getElementById("s-dropped").textContent = fmt(STATS.values_dropped);
@@ -590,9 +607,12 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
   function buildGrid(){
     grid.textContent = "";
     var shown = OBJECTS.filter(matches);
+    var current = shown.some(function(o){ return o.id === selected; }) ? selected
+                : (shown.length ? shown[0].id : null);
     shown.forEach(function(o){
       var b = el("button","cell");
       b.type = "button";
+      b.tabIndex = (o.id === current) ? 0 : -1;
       b.setAttribute("aria-pressed", String(selected === o.id));
       b.title = o.title + ((LANG === "en" && o.title_en) ? " — " + o.title_en : "");
       var src = THUMBS[String(o.id)];
@@ -600,13 +620,14 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
         var img = document.createElement("img");
         img.src = src;
         img.alt = o.title + ", " + o.inventory;
-        img.loading = "lazy";
+        img.loading = "lazy"; img.decoding = "async";
+        img.width = 84; img.height = 84;
         img.onerror = function(){ b.replaceChild(el("div","noimg", o.title), img); };
         b.appendChild(img);
       } else {
         b.appendChild(el("div","noimg", o.title));
       }
-      b.addEventListener("click", function(){ select(o.id); });
+      b.addEventListener("click", function(){ select(o.id, true); });
       grid.appendChild(b);
     });
     if (!shown.length) grid.appendChild(el("div","empty", tr("No objects match this practice.")));
@@ -634,15 +655,24 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
     return r;
   }
 
-  function select(id){
+  function select(id, announce){
     selected = id;
     Array.prototype.forEach.call(grid.children, function(c){
-      if (c.tagName === "BUTTON") c.setAttribute("aria-pressed","false");
+      if (c.tagName === "BUTTON"){ c.setAttribute("aria-pressed","false"); c.tabIndex = -1; }
     });
     var o = OBJECTS.filter(function(x){ return x.id === id; })[0];
     if (!o) return;
     var idx = OBJECTS.filter(matches).map(function(x){ return x.id; }).indexOf(id);
-    if (idx >= 0 && grid.children[idx]) grid.children[idx].setAttribute("aria-pressed","true");
+    if (idx >= 0 && grid.children[idx]){
+      grid.children[idx].setAttribute("aria-pressed","true");
+      grid.children[idx].tabIndex = 0;
+    }
+    if (announce){
+      var title = (LANG === "en" && o.title_en) ? o.title_en : o.title;
+      document.getElementById("status").textContent = LANG === "tr"
+        ? title + ", " + o.inventory + ". Dışa aktarımda " + o.dc.length + " değer, ardışık düzenin geri getirdiği " + o.recovered.length + " değer."
+        : title + ", " + o.inventory + ". " + o.dc.length + " values in the export, " + o.recovered.length + " brought back by the pipeline.";
+    }
 
     detail.textContent = "";
 
@@ -652,6 +682,7 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
       var img = document.createElement("img");
       img.src = src;
       img.alt = o.title + ", " + o.inventory;
+      img.width = 104; img.height = 104;
       img.onerror = function(){ img.remove(); };
       head.appendChild(img);
     }
@@ -714,6 +745,26 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
     detail.appendChild(foot);
   }
 
+  /* One tab stop for the whole picker; arrow keys move between objects. */
+  grid.addEventListener("keydown", function(e){
+    var cells = Array.prototype.slice.call(grid.querySelectorAll(".cell"));
+    var i = cells.indexOf(document.activeElement);
+    if (i < 0 || !cells.length) return;
+    var cols = 0, top = cells[0].offsetTop;
+    while (cols < cells.length && cells[cols].offsetTop === top) cols++;
+    var j = i;
+    if (e.key === "ArrowRight") j = i + 1;
+    else if (e.key === "ArrowLeft") j = i - 1;
+    else if (e.key === "ArrowDown") j = i + cols;
+    else if (e.key === "ArrowUp") j = i - cols;
+    else if (e.key === "Home") j = 0;
+    else if (e.key === "End") j = cells.length - 1;
+    else return;
+    e.preventDefault();
+    j = Math.max(0, Math.min(cells.length - 1, j));
+    cells[i].tabIndex = -1; cells[j].tabIndex = 0; cells[j].focus();
+  });
+
   function render(){
     applyStatic();
     buildTable();
@@ -736,3 +787,5 @@ footer code{font-family:var(--mono); font-size:11.5px; background:var(--surface)
   render();
 })();
 </script>
+</body>
+</html>
